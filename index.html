@@ -1,0 +1,1951 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The ADHD Parent Teaching System</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FAF7F2;
+    --warm-white: #FFFEF9;
+    --ink: #1C1A16;
+    --ink-muted: #5C574E;
+    --ink-faint: #9C9589;
+    --teal: #1D9E75;
+    --teal-light: #E1F5EE;
+    --teal-mid: #5DCAA5;
+    --amber: #BA7517;
+    --amber-light: #FAEEDA;
+    --amber-mid: #EF9F27;
+    --coral: #D85A30;
+    --coral-light: #FAECE7;
+    --purple: #534AB7;
+    --purple-light: #EEEDFE;
+    --border: rgba(28,26,22,0.1);
+    --border-strong: rgba(28,26,22,0.2);
+    --shadow: 0 2px 24px rgba(28,26,22,0.08);
+    --shadow-lg: 0 8px 48px rgba(28,26,22,0.12);
+    --radius: 16px;
+    --radius-sm: 10px;
+    --serif: 'DM Serif Display', Georgia, serif;
+    --sans: 'DM Sans', system-ui, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--cream);
+    color: var(--ink);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  .nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(250,247,242,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    height: 64px;
+    display: flex; align-items: center;
+    padding: 0 2rem;
+    gap: 1rem;
+  }
+  .nav-brand {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    color: var(--ink);
+    flex: 1;
+  }
+  .nav-brand span { color: var(--teal); }
+  .nav-tabs {
+    display: flex; gap: 0.25rem;
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: 99px;
+    padding: 4px;
+  }
+  .nav-tab {
+    padding: 6px 18px;
+    border-radius: 99px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    cursor: pointer;
+    border: none;
+    background: transparent;
+    color: var(--ink-muted);
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .nav-tab.active {
+    background: var(--ink);
+    color: white;
+  }
+  .nav-progress {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 0.78rem; color: var(--ink-faint); font-weight: 500;
+  }
+  .progress-bar {
+    width: 100px; height: 5px;
+    background: var(--border);
+    border-radius: 99px; overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%; background: var(--teal);
+    border-radius: 99px;
+    transition: width 0.5s ease;
+  }
+
+  /* LAYOUT */
+  .app { padding-top: 64px; }
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* HERO */
+  .hero {
+    min-height: calc(100vh - 64px);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 4rem 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 60% 50% at 50% 30%, rgba(93,202,165,0.12) 0%, transparent 70%),
+                radial-gradient(ellipse 40% 40% at 80% 70%, rgba(239,159,39,0.08) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--teal-light);
+    color: #0F6E56;
+    border: 1px solid rgba(29,158,117,0.2);
+    border-radius: 99px;
+    padding: 6px 16px;
+    font-size: 0.78rem; font-weight: 600;
+    letter-spacing: 0.05em; text-transform: uppercase;
+    margin-bottom: 2rem;
+  }
+  .hero-badge::before { content: '●'; font-size: 0.5rem; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+  .hero h1 {
+    font-family: var(--serif);
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    line-height: 1.1;
+    max-width: 750px;
+    margin-bottom: 1.5rem;
+    color: var(--ink);
+  }
+  .hero h1 em { font-style: italic; color: var(--teal); }
+  .hero-sub {
+    font-size: 1.1rem;
+    color: var(--ink-muted);
+    max-width: 540px;
+    line-height: 1.7;
+    margin-bottom: 3rem;
+    font-weight: 300;
+  }
+  .hero-cards {
+    display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;
+    max-width: 700px; margin-bottom: 3rem;
+  }
+  .hero-card {
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.25rem 1.5rem;
+    text-align: left;
+    flex: 1; min-width: 180px;
+    cursor: pointer;
+    transition: all 0.25s;
+    box-shadow: var(--shadow);
+  }
+  .hero-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+  .hero-card-icon { font-size: 1.6rem; margin-bottom: 0.6rem; }
+  .hero-card-title { font-weight: 600; font-size: 0.9rem; margin-bottom: 0.25rem; }
+  .hero-card-desc { font-size: 0.8rem; color: var(--ink-muted); line-height: 1.5; }
+  .btn-primary {
+    background: var(--ink);
+    color: white;
+    border: none;
+    border-radius: 99px;
+    padding: 14px 36px;
+    font-family: var(--sans);
+    font-size: 0.95rem; font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-primary:hover { background: #2d2b24; transform: translateY(-1px); }
+  .btn-secondary {
+    background: transparent;
+    color: var(--ink);
+    border: 1px solid var(--border-strong);
+    border-radius: 99px;
+    padding: 13px 30px;
+    font-family: var(--sans);
+    font-size: 0.9rem; font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-secondary:hover { background: var(--warm-white); }
+
+  /* MODULES PAGE */
+  .modules-layout {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 0;
+    min-height: calc(100vh - 64px);
+  }
+  .sidebar {
+    background: var(--warm-white);
+    border-right: 1px solid var(--border);
+    padding: 2rem 1.25rem;
+    position: sticky; top: 64px;
+    height: calc(100vh - 64px);
+    overflow-y: auto;
+  }
+  .sidebar-section { margin-bottom: 1.5rem; }
+  .sidebar-label {
+    font-size: 0.7rem; font-weight: 600; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--ink-faint);
+    padding: 0 0.5rem; margin-bottom: 0.5rem;
+  }
+  .sidebar-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-size: 0.85rem; color: var(--ink-muted); font-weight: 400;
+    transition: all 0.15s;
+    border: none; background: none; width: 100%; text-align: left;
+    line-height: 1.4;
+  }
+  .sidebar-item:hover { background: var(--cream); color: var(--ink); }
+  .sidebar-item.active { background: var(--teal-light); color: #085041; font-weight: 500; }
+  .sidebar-item-num {
+    width: 22px; height: 22px; border-radius: 50%;
+    background: var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.7rem; font-weight: 600; flex-shrink: 0;
+    color: var(--ink-faint);
+  }
+  .sidebar-item.active .sidebar-item-num { background: var(--teal); color: white; }
+  .sidebar-item.done .sidebar-item-num { background: var(--teal-light); color: var(--teal); }
+  .sidebar-item.done .sidebar-item-num::after { content: '✓'; }
+
+  /* CONTENT AREA */
+  .content-area { padding: 3rem; max-width: 800px; }
+  .lesson-header { margin-bottom: 2.5rem; }
+  .lesson-module-tag {
+    display: inline-block;
+    background: var(--teal-light);
+    color: #0F6E56;
+    font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em;
+    text-transform: uppercase; padding: 4px 12px; border-radius: 99px;
+    margin-bottom: 1rem;
+  }
+  .lesson-title {
+    font-family: var(--serif);
+    font-size: 2.2rem; line-height: 1.15;
+    margin-bottom: 0.75rem; color: var(--ink);
+  }
+  .lesson-intro {
+    font-size: 1.05rem; color: var(--ink-muted); line-height: 1.8;
+    font-weight: 300; border-left: 3px solid var(--teal); padding-left: 1.25rem;
+    margin-bottom: 0; font-style: italic;
+  }
+
+  /* CONTENT BLOCKS */
+  .content-block { margin-bottom: 2.5rem; }
+  .block-heading {
+    font-family: var(--serif);
+    font-size: 1.35rem; color: var(--ink);
+    margin-bottom: 1rem;
+  }
+  .block-body {
+    font-size: 0.95rem; line-height: 1.85; color: var(--ink-muted);
+  }
+  .block-body strong { color: var(--ink); font-weight: 600; }
+
+  /* REFRAME TABLE */
+  .reframe-table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+  .reframe-table th {
+    font-size: 0.78rem; font-weight: 600; letter-spacing: 0.04em;
+    text-transform: uppercase; padding: 10px 16px;
+    background: var(--cream); color: var(--ink-faint);
+    border: 1px solid var(--border); text-align: left;
+  }
+  .reframe-table td {
+    padding: 14px 16px; border: 1px solid var(--border);
+    font-size: 0.9rem; line-height: 1.6;
+  }
+  .reframe-table tr:nth-child(even) td { background: var(--cream); }
+  .old-thought { color: var(--coral); }
+  .new-thought { color: #0F6E56; font-weight: 500; }
+
+  /* INTERACTIVE REFRAME TOOL */
+  .tool-box {
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 2rem;
+    margin: 2rem 0;
+    box-shadow: var(--shadow);
+  }
+  .tool-box-header {
+    display: flex; align-items: center; gap: 12px; margin-bottom: 1.5rem;
+  }
+  .tool-icon {
+    width: 44px; height: 44px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem; flex-shrink: 0;
+  }
+  .tool-icon.teal { background: var(--teal-light); }
+  .tool-icon.amber { background: var(--amber-light); }
+  .tool-icon.coral { background: var(--coral-light); }
+  .tool-icon.purple { background: var(--purple-light); }
+  .tool-title { font-weight: 600; font-size: 1rem; }
+  .tool-desc { font-size: 0.82rem; color: var(--ink-muted); margin-top: 2px; }
+  .tool-textarea {
+    width: 100%; border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px; font-family: var(--sans); font-size: 0.9rem;
+    color: var(--ink); background: var(--cream); resize: vertical;
+    min-height: 90px; transition: border 0.2s;
+    line-height: 1.6;
+  }
+  .tool-textarea:focus { outline: none; border-color: var(--teal); background: white; }
+  .tool-textarea::placeholder { color: var(--ink-faint); }
+  .tool-label {
+    font-size: 0.8rem; font-weight: 600; color: var(--ink-muted);
+    margin-bottom: 0.4rem; display: block;
+  }
+  .tool-btn {
+    background: var(--teal); color: white; border: none;
+    border-radius: 99px; padding: 10px 24px;
+    font-family: var(--sans); font-size: 0.88rem; font-weight: 500;
+    cursor: pointer; transition: all 0.2s; margin-top: 1rem;
+  }
+  .tool-btn:hover { background: #0F6E56; }
+  .tool-result {
+    margin-top: 1.25rem; padding: 1.25rem;
+    background: var(--teal-light); border-radius: var(--radius-sm);
+    border-left: 4px solid var(--teal);
+    display: none;
+  }
+  .tool-result.show { display: block; }
+  .tool-result p { font-size: 0.9rem; color: #085041; line-height: 1.7; }
+  .tool-result strong { color: #04342C; }
+
+  /* SOCRATIC QUESTION FLOW */
+  .question-flow { margin: 1.5rem 0; }
+  .q-step {
+    background: var(--warm-white); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 1.5rem;
+    margin-bottom: 1rem; cursor: pointer;
+    transition: all 0.25s;
+    position: relative; overflow: hidden;
+  }
+  .q-step::before {
+    content: '';
+    position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
+    background: var(--border); transition: background 0.25s;
+  }
+  .q-step.expanded::before { background: var(--teal); }
+  .q-step-header {
+    display: flex; align-items: center; gap: 12px;
+  }
+  .q-num {
+    width: 32px; height: 32px; border-radius: 50%; flex-shrink: 0;
+    background: var(--cream); border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.8rem; font-weight: 600; color: var(--ink-muted);
+  }
+  .q-step.expanded .q-num { background: var(--teal); border-color: var(--teal); color: white; }
+  .q-question { font-size: 0.95rem; font-weight: 500; color: var(--ink); flex: 1; }
+  .q-arrow { font-size: 0.8rem; color: var(--ink-faint); transition: transform 0.25s; }
+  .q-step.expanded .q-arrow { transform: rotate(180deg); }
+  .q-answer {
+    font-size: 0.88rem; color: var(--ink-muted); line-height: 1.7;
+    padding-top: 1rem; margin-top: 1rem;
+    border-top: 1px solid var(--border);
+    display: none;
+  }
+  .q-step.expanded .q-answer { display: block; }
+
+  /* GROUNDING CHECKLIST */
+  .checklist { list-style: none; }
+  .check-item {
+    display: flex; align-items: flex-start; gap: 12px;
+    padding: 14px 0; border-bottom: 1px solid var(--border);
+  }
+  .check-item:last-child { border-bottom: none; }
+  .check-box {
+    width: 22px; height: 22px; border-radius: 6px;
+    border: 2px solid var(--border-strong);
+    flex-shrink: 0; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s; margin-top: 1px;
+    background: white;
+  }
+  .check-box.checked { background: var(--teal); border-color: var(--teal); }
+  .check-box.checked::after { content: '✓'; color: white; font-size: 0.75rem; font-weight: 700; }
+  .check-text { font-size: 0.9rem; line-height: 1.6; color: var(--ink-muted); flex: 1; }
+  .check-text strong { color: var(--ink); display: block; margin-bottom: 2px; font-size: 0.92rem; }
+
+  /* COMPARISON TABLE */
+  .approach-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 1rem; margin-top: 1rem;
+  }
+  .approach-card {
+    background: var(--warm-white); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 1.5rem;
+  }
+  .approach-card h4 {
+    font-weight: 600; font-size: 0.95rem; margin-bottom: 0.75rem;
+    padding-bottom: 0.6rem; border-bottom: 2px solid var(--border);
+  }
+  .approach-card.reclaiming h4 { border-color: var(--teal); }
+  .approach-card.rebuilding h4 { border-color: var(--amber); }
+  .approach-card p { font-size: 0.85rem; color: var(--ink-muted); line-height: 1.7; }
+  .tag-pill {
+    display: inline-block; font-size: 0.72rem; font-weight: 600;
+    padding: 3px 10px; border-radius: 99px; margin-bottom: 0.6rem;
+  }
+  .tag-teal { background: var(--teal-light); color: #0F6E56; }
+  .tag-amber { background: var(--amber-light); color: #633806; }
+
+  /* STATS BANNER */
+  .stats-row {
+    display: grid; grid-template-columns: repeat(3,1fr);
+    gap: 1px; background: var(--border);
+    border: 1px solid var(--border); border-radius: var(--radius);
+    overflow: hidden; margin: 2rem 0;
+  }
+  .stat-box {
+    background: var(--warm-white); padding: 1.5rem;
+    text-align: center;
+  }
+  .stat-num {
+    font-family: var(--serif); font-size: 2.2rem; color: var(--teal);
+    display: block; line-height: 1.1; margin-bottom: 4px;
+  }
+  .stat-label { font-size: 0.8rem; color: var(--ink-muted); line-height: 1.4; }
+
+  /* THOUGHT EXPERIMENT */
+  .experiment-box {
+    background: linear-gradient(135deg, var(--purple-light) 0%, #fff 100%);
+    border: 1px solid rgba(83,74,183,0.2);
+    border-radius: var(--radius); padding: 2rem; margin: 2rem 0;
+  }
+  .experiment-timer {
+    font-family: var(--serif); font-size: 3rem; text-align: center;
+    color: var(--purple); margin: 1rem 0;
+    font-variant-numeric: tabular-nums;
+  }
+  .experiment-prompt {
+    text-align: center; font-size: 1.05rem; color: #3C3489;
+    line-height: 1.6; margin-bottom: 1.5rem;
+    font-style: italic; font-family: var(--serif);
+  }
+  .experiment-btns { display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap; }
+  .btn-purple {
+    background: var(--purple); color: white; border: none;
+    border-radius: 99px; padding: 10px 24px;
+    font-family: var(--sans); font-size: 0.88rem; font-weight: 500;
+    cursor: pointer; transition: all 0.2s;
+  }
+  .btn-purple:hover { background: #3C3489; }
+  .experiment-reveal {
+    margin-top: 1.5rem; padding: 1.25rem;
+    background: white; border-radius: var(--radius-sm);
+    border: 1px solid rgba(83,74,183,0.15); display: none;
+  }
+  .experiment-reveal.show { display: block; }
+  .experiment-reveal p { font-size: 0.9rem; color: #26215C; line-height: 1.7; }
+
+  /* THEN VS NOW */
+  .then-now-grid {
+    display: grid; grid-template-columns: 1fr auto 1fr; gap: 0;
+    align-items: stretch; margin: 1.5rem 0;
+  }
+  .then-col, .now-col {
+    padding: 1.5rem; border-radius: var(--radius);
+  }
+  .then-col {
+    background: var(--coral-light); border: 1px solid rgba(216,90,48,0.15);
+  }
+  .now-col {
+    background: var(--teal-light); border: 1px solid rgba(29,158,117,0.2);
+  }
+  .then-now-divider {
+    display: flex; align-items: center; justify-content: center;
+    padding: 0 1rem; font-size: 1.4rem; color: var(--ink-faint);
+  }
+  .tn-label {
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em;
+    text-transform: uppercase; margin-bottom: 0.8rem;
+  }
+  .then-col .tn-label { color: var(--coral); }
+  .now-col .tn-label { color: #0F6E56; }
+  .tn-item {
+    font-size: 0.88rem; line-height: 1.6;
+    padding: 8px 0; border-bottom: 1px solid rgba(0,0,0,0.06);
+  }
+  .tn-item:last-child { border-bottom: none; }
+
+  /* BLUEPRINT */
+  .blueprint-section { margin-bottom: 2rem; }
+  .blueprint-section h3 {
+    font-weight: 600; font-size: 0.9rem; color: var(--ink-muted);
+    text-transform: uppercase; letter-spacing: 0.05em;
+    margin-bottom: 0.75rem;
+  }
+  .blueprint-input {
+    width: 100%; border: 1px solid var(--border);
+    border-radius: var(--radius-sm); padding: 10px 14px;
+    font-family: var(--sans); font-size: 0.9rem; color: var(--ink);
+    background: var(--warm-white); transition: border 0.2s; line-height: 1.6;
+  }
+  .blueprint-input:focus { outline: none; border-color: var(--teal); background: white; }
+  .blueprint-input::placeholder { color: var(--ink-faint); }
+  textarea.blueprint-input { resize: vertical; min-height: 80px; }
+
+  /* MOOD TRACKER */
+  .mood-row { display: flex; gap: 0.5rem; margin: 1rem 0; flex-wrap: wrap; }
+  .mood-btn {
+    padding: 8px 16px; border-radius: 99px;
+    border: 1px solid var(--border); background: var(--warm-white);
+    font-family: var(--sans); font-size: 0.85rem; cursor: pointer;
+    transition: all 0.2s; color: var(--ink-muted);
+  }
+  .mood-btn.selected { background: var(--ink); color: white; border-color: var(--ink); }
+
+  /* JOURNAL */
+  .journal-entries { margin-top: 1.5rem; }
+  .journal-entry {
+    background: var(--warm-white); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 1.25rem;
+    margin-bottom: 0.75rem;
+  }
+  .entry-meta { font-size: 0.78rem; color: var(--ink-faint); margin-bottom: 0.5rem; }
+  .entry-mood { display: inline-block; font-size: 0.75rem; font-weight: 600; padding: 2px 10px; border-radius: 99px; margin-left: 8px; }
+  .entry-text { font-size: 0.9rem; color: var(--ink-muted); line-height: 1.6; }
+  .empty-state {
+    text-align: center; padding: 2.5rem; color: var(--ink-faint);
+    font-size: 0.9rem;
+  }
+  .empty-state .icon { font-size: 2rem; margin-bottom: 0.75rem; display: block; }
+
+  /* TOOLS PAGE */
+  .tools-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(300px,1fr));
+    gap: 1.5rem; padding: 3rem;
+  }
+  .tool-card {
+    background: var(--warm-white); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 2rem; box-shadow: var(--shadow);
+    transition: all 0.25s;
+  }
+  .tool-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-2px); }
+  .tool-card-header { display: flex; align-items: center; gap: 12px; margin-bottom: 1.25rem; }
+  .tool-card-icon {
+    width: 48px; height: 48px; border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem;
+  }
+  .tool-card-title { font-weight: 600; font-size: 1rem; }
+  .tool-card-subtitle { font-size: 0.8rem; color: var(--ink-muted); margin-top: 2px; }
+
+  /* PRINT */
+  .print-header { display: none; }
+  @media print {
+    .nav, .sidebar, .hero-bg, .experiment-btns { display: none !important; }
+    .print-header { display: block; text-align: center; margin-bottom: 2rem; }
+    .print-header h1 { font-family: var(--serif); font-size: 1.8rem; }
+    body { background: white; }
+    .page { display: block !important; }
+    .modules-layout { grid-template-columns: 1fr; }
+    .content-area { padding: 0; }
+    .app { padding-top: 0; }
+    .q-answer { display: block !important; }
+    .tool-result, .experiment-reveal { display: block !important; }
+    .hero { min-height: auto; padding: 2rem; }
+  }
+
+  /* MISC */
+  .divider { height: 1px; background: var(--border); margin: 2.5rem 0; }
+  .highlight-box {
+    background: var(--amber-light); border-left: 4px solid var(--amber);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    padding: 1.25rem 1.5rem; margin: 1.5rem 0;
+  }
+  .highlight-box p { font-size: 0.9rem; color: #412402; line-height: 1.7; }
+  .highlight-box strong { color: #412402; }
+
+  .info-box {
+    background: var(--purple-light); border-left: 4px solid var(--purple);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    padding: 1.25rem 1.5rem; margin: 1.5rem 0;
+  }
+  .info-box p { font-size: 0.9rem; color: #26215C; line-height: 1.7; }
+
+  .step-list { list-style: none; counter-reset: steps; }
+  .step-item {
+    counter-increment: steps;
+    padding: 1rem 0 1rem 3.5rem;
+    border-bottom: 1px solid var(--border);
+    position: relative; font-size: 0.9rem; color: var(--ink-muted); line-height: 1.7;
+  }
+  .step-item:last-child { border-bottom: none; }
+  .step-item::before {
+    content: counter(steps);
+    position: absolute; left: 0; top: 1rem;
+    width: 28px; height: 28px; border-radius: 50%;
+    background: var(--ink); color: white;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.78rem; font-weight: 600;
+  }
+  .step-item strong { color: var(--ink); display: block; margin-bottom: 4px; font-size: 0.93rem; }
+
+  .nav-lesson-btns { display: flex; gap: 0.75rem; margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--border); }
+
+  .badge-complete {
+    display: inline-flex; align-items: center; gap: 4px;
+    background: var(--teal-light); color: #0F6E56;
+    border-radius: 99px; padding: 4px 12px; font-size: 0.78rem; font-weight: 600;
+    margin-left: 8px;
+  }
+
+  /* Animations */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .content-area > * { animation: fadeUp 0.4s ease both; }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .modules-layout { grid-template-columns: 1fr; }
+    .sidebar { display: none; }
+    .content-area { padding: 1.5rem; }
+    .approach-grid { grid-template-columns: 1fr; }
+    .then-now-grid { grid-template-columns: 1fr; }
+    .then-now-divider { display: none; }
+    .nav-tabs { display: none; }
+    .stats-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav class="nav">
+  <div class="nav-brand">ADHD <span>Parent</span> System</div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="showPage('home')">Home</button>
+    <button class="nav-tab" onclick="showPage('learn')">Learn</button>
+    <button class="nav-tab" onclick="showPage('tools')">Tools</button>
+    <button class="nav-tab" onclick="showPage('journal')">Journal</button>
+    <button class="nav-tab" onclick="showPage('blueprint')">Blueprint</button>
+  </div>
+  <div class="nav-progress">
+    <div class="progress-bar"><div class="progress-fill" id="prog-fill" style="width:0%"></div></div>
+    <span id="prog-label">0 / 8</span>
+  </div>
+</nav>
+
+<div class="app">
+
+<!-- ===================== HOME PAGE ===================== -->
+<div id="page-home" class="page active">
+  <div class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-badge">ADHD Community · Whop Exclusive</div>
+    <h1>Teaching your child<br><em>while managing</em><br>your own brain</h1>
+    <p class="hero-sub">A clinical framework built on Ehlers &amp; Clark's cognitive model — adapted for ADHD parents who are navigating the chaos, the guilt, and the beautiful chaos of raising a child with ADHD.</p>
+    <div class="hero-cards">
+      <div class="hero-card" onclick="showLesson(0)">
+        <div class="hero-card-icon">🧭</div>
+        <div class="hero-card-title">Module 1</div>
+        <div class="hero-card-desc">The Internal Compass — rewriting your 'bad parent' script</div>
+      </div>
+      <div class="hero-card" onclick="showLesson(4)">
+        <div class="hero-card-icon">⏱</div>
+        <div class="hero-card-title">Module 2</div>
+        <div class="hero-card-desc">Then vs Now — stopping the time-travel in your brain</div>
+      </div>
+      <div class="hero-card" onclick="showLesson(6)">
+        <div class="hero-card-icon">🔥</div>
+        <div class="hero-card-title">Module 3</div>
+        <div class="hero-card-desc">Hot Spots — resolving your sharpest traumatic memories</div>
+      </div>
+      <div class="hero-card" onclick="showPage('blueprint')">
+        <div class="hero-card-icon">📋</div>
+        <div class="hero-card-title">My Blueprint</div>
+        <div class="hero-card-desc">Your personalised graduation plan for long-term stability</div>
+      </div>
+    </div>
+    <div style="display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;">
+      <button class="btn-primary" onclick="showLesson(0)">Start Learning →</button>
+      <button class="btn-secondary" onclick="showPage('tools')">Open Tools</button>
+    </div>
+  </div>
+
+  <div style="background:var(--warm-white);border-top:1px solid var(--border);padding:4rem 2rem;">
+    <div style="max-width:900px;margin:0 auto;">
+      <p style="text-align:center;font-size:0.8rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:2.5rem;">The evidence behind this system</p>
+      <div class="stats-row">
+        <div class="stat-box">
+          <span class="stat-num">70%+</span>
+          <span class="stat-label">of participants achieved full recovery in clinical trials</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-num">3%</span>
+          <span class="stat-label">average dropout rate in research settings (vs 23% for other therapies)</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-num">~0%</span>
+          <span class="stat-label">symptom worsening rate — this approach is demonstrably safe</span>
+        </div>
+      </div>
+      <p style="text-align:center;font-size:0.82rem;color:var(--ink-faint);margin-top:1rem;">Based on OxCADAT research applying the Ehlers &amp; Clark (2000) cognitive model</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== LEARN PAGE ===================== -->
+<div id="page-learn" class="page">
+  <div class="modules-layout">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-section">
+        <div class="sidebar-label">Module 1 · Internal Compass</div>
+        <button class="sidebar-item active" onclick="showLesson(0)" id="si-0">
+          <div class="sidebar-item-num" id="sin-0">1</div>
+          Rewriting the Bad Parent Script
+        </button>
+        <button class="sidebar-item" onclick="showLesson(1)" id="si-1">
+          <div class="sidebar-item-num" id="sin-1">2</div>
+          Normalising the Chaos
+        </button>
+        <button class="sidebar-item" onclick="showLesson(2)" id="si-2">
+          <div class="sidebar-item-num" id="sin-2">3</div>
+          The Power of Curiosity
+        </button>
+        <button class="sidebar-item" onclick="showLesson(3)" id="si-3">
+          <div class="sidebar-item-num" id="sin-3">4</div>
+          Reclaiming Your Life
+        </button>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">Module 2 · Then vs Now</div>
+        <button class="sidebar-item" onclick="showLesson(4)" id="si-4">
+          <div class="sidebar-item-num" id="sin-4">5</div>
+          Stimulus Discrimination
+        </button>
+        <button class="sidebar-item" onclick="showLesson(5)" id="si-5">
+          <div class="sidebar-item-num" id="sin-5">6</div>
+          Grounding Strategies
+        </button>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">Module 3 · Memory Work</div>
+        <button class="sidebar-item" onclick="showLesson(6)" id="si-6">
+          <div class="sidebar-item-num" id="sin-6">7</div>
+          Finding Your Hot Spots
+        </button>
+        <button class="sidebar-item" onclick="showLesson(7)" id="si-7">
+          <div class="sidebar-item-num" id="sin-7">8</div>
+          Memory Updating Procedure
+        </button>
+      </div>
+      <div class="sidebar-section" style="margin-top:2rem;padding-top:1.5rem;border-top:1px solid var(--border);">
+        <button class="sidebar-item" onclick="showPage('blueprint')">
+          <div class="sidebar-item-num">📋</div>
+          My Blueprint
+        </button>
+        <button class="sidebar-item" onclick="window.print()">
+          <div class="sidebar-item-num">🖨</div>
+          Print This Lesson
+        </button>
+      </div>
+    </aside>
+
+    <!-- LESSON CONTENT -->
+    <main class="content-area" id="lesson-area">
+      <!-- Lesson content injected by JS -->
+    </main>
+  </div>
+</div>
+
+<!-- ===================== TOOLS PAGE ===================== -->
+<div id="page-tools" class="page">
+  <div style="padding:3rem 3rem 1rem;max-width:900px;">
+    <div class="lesson-module-tag">Interactive Tools</div>
+    <h1 class="lesson-title">Your In-Session Toolkit</h1>
+    <p class="block-body" style="font-size:1rem;">Use these tools between lessons, during difficult moments, or whenever you need support. They're designed to bring the framework into real life.</p>
+  </div>
+  <div class="tools-grid" style="max-width:900px;margin:0 auto 0;">
+
+    <!-- Reframe Tool -->
+    <div class="tool-card">
+      <div class="tool-card-header">
+        <div class="tool-card-icon" style="background:var(--coral-light);">💭</div>
+        <div>
+          <div class="tool-card-title">Thought Reframer</div>
+          <div class="tool-card-subtitle">Transform a negative thought into evidence-based truth</div>
+        </div>
+      </div>
+      <label class="tool-label">Your negative thought</label>
+      <textarea class="tool-textarea" id="rt-input" rows="3" placeholder="e.g. I am ruining my child by losing focus…"></textarea>
+      <button class="tool-btn" onclick="reframeThought()">Reframe it →</button>
+      <div class="tool-result" id="rt-result">
+        <p id="rt-output"></p>
+      </div>
+    </div>
+
+    <!-- Grounding Timer -->
+    <div class="tool-card">
+      <div class="tool-card-header">
+        <div class="tool-card-icon" style="background:var(--teal-light);">⏱</div>
+        <div>
+          <div class="tool-card-title">60-Second Grounding</div>
+          <div class="tool-card-subtitle">An emergency reset for overwhelmed moments</div>
+        </div>
+      </div>
+      <div id="grounding-state">
+        <p style="font-size:0.88rem;color:var(--ink-muted);line-height:1.6;margin-bottom:1rem;">When chaos hits, this guided pause helps your nervous system catch up. Press start and follow the prompts.</p>
+        <button class="tool-btn" onclick="startGrounding()">Start 60-Second Reset</button>
+      </div>
+      <div id="grounding-active" style="display:none;text-align:center;">
+        <div class="experiment-timer" id="g-timer">60</div>
+        <p id="g-prompt" style="font-size:0.95rem;color:var(--ink-muted);line-height:1.6;min-height:60px;font-style:italic;"></p>
+        <button class="btn-secondary" style="margin-top:0.75rem;" onclick="stopGrounding()">Stop</button>
+      </div>
+    </div>
+
+    <!-- Green Rabbit Experiment -->
+    <div class="tool-card">
+      <div class="tool-card-header">
+        <div class="tool-card-icon" style="background:var(--purple-light);">🐰</div>
+        <div>
+          <div class="tool-card-title">The Green Rabbit Test</div>
+          <div class="tool-card-subtitle">Understand why suppressing thoughts backfires</div>
+        </div>
+      </div>
+      <div class="experiment-box" style="padding:1.25rem;">
+        <p class="experiment-prompt" style="font-size:0.95rem;margin-bottom:1rem;">"Do NOT think about a green rabbit sitting beside you."</p>
+        <div id="rabbit-countdown" style="font-family:var(--serif);font-size:2.5rem;text-align:center;color:var(--purple);display:none;"></div>
+        <div class="experiment-btns">
+          <button class="btn-purple" onclick="startRabbit()">Start 30-Second Test</button>
+        </div>
+        <div class="experiment-reveal" id="rabbit-reveal">
+          <p><strong>What just happened?</strong> The harder your brain tried to avoid the rabbit, the more vivid it became. This is the <em>ironic process theory</em> — suppression is the fuel, not the fire extinguisher. For ADHD parents, trying to "just calm down" or "stop worrying" is the very thing keeping you in distress. The answer isn't force — it's <strong>acceptance and redirection.</strong></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Then vs Now Checker -->
+    <div class="tool-card">
+      <div class="tool-card-header">
+        <div class="tool-card-icon" style="background:var(--amber-light);">⚡</div>
+        <div>
+          <div class="tool-card-title">Then vs Now Checker</div>
+          <div class="tool-card-subtitle">Ground yourself in the present moment</div>
+        </div>
+      </div>
+      <p style="font-size:0.85rem;color:var(--ink-muted);line-height:1.6;margin-bottom:1rem;">You're feeling triggered. Answer these 3 questions to separate past from present:</p>
+      <div id="tnc-questions">
+        <div style="margin-bottom:1rem;">
+          <label class="tool-label">What triggered this feeling right now?</label>
+          <input type="text" class="blueprint-input" id="tnc-1" placeholder="e.g. My child screamed at me">
+        </div>
+        <div style="margin-bottom:1rem;">
+          <label class="tool-label">What past moment does this remind you of?</label>
+          <input type="text" class="blueprint-input" id="tnc-2" placeholder="e.g. When I felt completely out of control last month">
+        </div>
+        <div style="margin-bottom:1rem;">
+          <label class="tool-label">Name 3 things that are DIFFERENT right now vs then</label>
+          <textarea class="blueprint-input" rows="2" id="tnc-3" placeholder="e.g. I'm safe. My child is frustrated, not in danger. I have support."></textarea>
+        </div>
+        <button class="tool-btn" onclick="doThenNow()" style="background:var(--amber);">Show My Grounding Statement</button>
+        <div class="tool-result" id="tnc-result" style="background:var(--amber-light);border-color:var(--amber);">
+          <p id="tnc-output" style="color:#412402;"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mood Check In -->
+    <div class="tool-card">
+      <div class="tool-card-header">
+        <div class="tool-card-icon" style="background:var(--teal-light);">💚</div>
+        <div>
+          <div class="tool-card-title">Mood Check-In</div>
+          <div class="tool-card-subtitle">Track how you feel before and after a lesson</div>
+        </div>
+      </div>
+      <p style="font-size:0.85rem;color:var(--ink-muted);margin-bottom:1rem;">How are you feeling right now?</p>
+      <div class="mood-row" id="mood-selector">
+        <button class="mood-btn" onclick="selectMood(this,'Overwhelmed 😰')">Overwhelmed 😰</button>
+        <button class="mood-btn" onclick="selectMood(this,'Guilty 😔')">Guilty 😔</button>
+        <button class="mood-btn" onclick="selectMood(this,'Anxious 😤')">Anxious 😤</button>
+        <button class="mood-btn" onclick="selectMood(this,'Steady 😌')">Steady 😌</button>
+        <button class="mood-btn" onclick="selectMood(this,'Hopeful 🌱')">Hopeful 🌱</button>
+        <button class="mood-btn" onclick="selectMood(this,'Calm 🌿')">Calm 🌿</button>
+      </div>
+      <label class="tool-label" style="margin-top:1rem;">Optional note</label>
+      <textarea class="blueprint-input" id="mood-note" rows="2" placeholder="What's on your mind?"></textarea>
+      <button class="tool-btn" onclick="logMood()" style="margin-top:0.75rem;">Log Mood</button>
+      <div id="mood-confirm" style="display:none;margin-top:0.75rem;font-size:0.85rem;color:var(--teal);font-weight:500;">✓ Logged — check your Journal</div>
+    </div>
+
+    <!-- Socratic Self-Coach -->
+    <div class="tool-card">
+      <div class="tool-card-header">
+        <div class="tool-card-icon" style="background:var(--purple-light);">🧠</div>
+        <div>
+          <div class="tool-card-title">Socratic Self-Coach</div>
+          <div class="tool-card-subtitle">Ask yourself the right questions</div>
+        </div>
+      </div>
+      <p style="font-size:0.85rem;color:var(--ink-muted);line-height:1.6;margin-bottom:1rem;">Describe a moment that's bothering you, and work through it with guided questions.</p>
+      <label class="tool-label">Describe the situation</label>
+      <textarea class="blueprint-input" id="soc-input" rows="3" placeholder="e.g. I lost my temper during homework time again…"></textarea>
+      <button class="tool-btn" onclick="startSocratic()" style="background:var(--purple);margin-top:0.75rem;">Begin Guided Reflection →</button>
+      <div id="soc-questions" style="display:none;margin-top:1.25rem;"></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===================== JOURNAL PAGE ===================== -->
+<div id="page-journal" class="page">
+  <div style="padding:3rem;max-width:700px;">
+    <div class="lesson-module-tag">Reflections</div>
+    <h1 class="lesson-title">My Journal</h1>
+    <p class="block-body" style="margin-bottom:2rem;">Track your progress, record insights, and celebrate small wins. Your entries are saved in this session.</p>
+
+    <div class="tool-box">
+      <label class="tool-label">New Entry</label>
+      <textarea class="tool-textarea" id="journal-input" rows="4" placeholder="Write whatever's on your mind. What happened today? What did you notice? Any wins?"></textarea>
+      <div style="display:flex;align-items:center;gap:1rem;margin-top:1rem;flex-wrap:wrap;">
+        <div style="display:flex;gap:0.5rem;" id="journal-mood-selector">
+          <button class="mood-btn" style="font-size:0.78rem;padding:5px 12px;" onclick="selectJournalMood(this,'😔')">😔</button>
+          <button class="mood-btn" style="font-size:0.78rem;padding:5px 12px;" onclick="selectJournalMood(this,'😐')">😐</button>
+          <button class="mood-btn" style="font-size:0.78rem;padding:5px 12px;" onclick="selectJournalMood(this,'🙂')">🙂</button>
+          <button class="mood-btn" style="font-size:0.78rem;padding:5px 12px;" onclick="selectJournalMood(this,'😊')">😊</button>
+          <button class="mood-btn" style="font-size:0.78rem;padding:5px 12px;" onclick="selectJournalMood(this,'🌟')">🌟</button>
+        </div>
+        <button class="tool-btn" onclick="addJournalEntry()">Add Entry</button>
+        <button class="btn-secondary" style="font-size:0.82rem;padding:8px 16px;" onclick="window.print()">🖨 Print Journal</button>
+      </div>
+    </div>
+
+    <div class="journal-entries" id="journal-list">
+      <div class="empty-state">
+        <span class="icon">📝</span>
+        Your journal is empty. Start writing — there's no wrong way to do this.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== BLUEPRINT PAGE ===================== -->
+<div id="page-blueprint" class="page">
+  <div style="padding:3rem;max-width:700px;">
+    <div class="lesson-module-tag">Personal Blueprint</div>
+    <h1 class="lesson-title">My Graduation Blueprint</h1>
+    <p class="block-body" style="margin-bottom:2rem;">As you work through this programme, use this space to build your personal recovery blueprint — your map for managing future challenges and recognising how far you've come.</p>
+
+    <div class="tool-box">
+      <div class="blueprint-section">
+        <h3>🧭 My Biggest Triggers</h3>
+        <textarea class="blueprint-input" id="bp-triggers" rows="3" placeholder="Which situations or sensory experiences tend to pull you back to a past moment? e.g. My child's specific tone of voice, a messy kitchen…"></textarea>
+      </div>
+      <div class="blueprint-section">
+        <h3>💡 My Updated Meanings</h3>
+        <textarea class="blueprint-input" id="bp-meanings" rows="3" placeholder="What are your old stories and what have you replaced them with? e.g. Old: 'I am a failure.' New: 'This is a moment, not my identity.'"></textarea>
+      </div>
+      <div class="blueprint-section">
+        <h3>🌿 Grounding Strategies That Work For Me</h3>
+        <textarea class="blueprint-input" id="bp-grounding" rows="3" placeholder="Which grounding techniques have helped you most? e.g. Squeezing something cold, walking around the room, focusing on the colour of walls…"></textarea>
+      </div>
+      <div class="blueprint-section">
+        <h3>🏆 Evidence I Am Capable</h3>
+        <textarea class="blueprint-input" id="bp-evidence" rows="3" placeholder="List specific moments that prove you ARE a capable, caring parent. Even small ones count."></textarea>
+      </div>
+      <div class="blueprint-section">
+        <h3>🔴 My Setback Protocol</h3>
+        <textarea class="blueprint-input" id="bp-setback" rows="3" placeholder="What will you do if symptoms return? e.g. Return to Module 1, use the Then vs Now tool, phone a trusted person…"></textarea>
+      </div>
+      <div class="blueprint-section">
+        <h3>🌱 My Valued Activities (Reclaiming Life)</h3>
+        <textarea class="blueprint-input" id="bp-valued" rows="3" placeholder="What activities reconnect you to who you are outside of parenting? e.g. Running, painting, seeing friends…"></textarea>
+      </div>
+      <div style="display:flex;gap:1rem;margin-top:1.5rem;flex-wrap:wrap;">
+        <button class="tool-btn" onclick="saveBlueprint()">Save Blueprint ✓</button>
+        <button class="btn-secondary" style="font-size:0.88rem;" onclick="window.print()">🖨 Print My Blueprint</button>
+      </div>
+      <div id="bp-saved" style="display:none;margin-top:0.75rem;font-size:0.85rem;color:var(--teal);font-weight:500;">✓ Saved for this session</div>
+    </div>
+  </div>
+</div>
+
+</div><!-- end .app -->
+
+<script>
+// ============ STATE ============
+let currentLesson = 0;
+let completedLessons = new Set();
+let journalEntries = [];
+let selectedMood = '';
+let selectedJournalMood = '🙂';
+let groundingTimer = null;
+let rabbitTimer = null;
+
+// ============ PAGES ============
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  const tabs = document.querySelectorAll('.nav-tab');
+  const map = {home:0,learn:1,tools:2,journal:3,blueprint:4};
+  tabs[map[name]]?.classList.add('active');
+  if (name === 'learn') renderLesson(currentLesson);
+  window.scrollTo(0,0);
+}
+
+// ============ LESSONS DATA ============
+const lessons = [
+  {
+    module: 'Module 1 · The Internal Compass',
+    title: 'Rewriting the "Bad Parent" Script',
+    intro: 'Teaching a child while managing your own ADHD is like navigating a storm with a compass that keeps spinning. When sessions derail, your brain writes stories — and those stories become the chains that hold you back.',
+    content: `
+      <div class="content-block">
+        <h2 class="block-heading">Why your brain creates "stories"</h2>
+        <p class="block-body">When a teaching session derails — your child refuses to sit still, you lose your train of thought, the kitchen is chaos — your brain doesn't just log the event. It attaches a <strong>personal meaning</strong> to it. These meanings are called <em>appraisals</em>, and they're the hidden engine behind your emotional state.</p>
+        <p class="block-body" style="margin-top:1rem;">According to the <strong>Ehlers and Clark (2000) cognitive model</strong>, persistent distress isn't caused by events themselves. It's caused by the threatening meanings we attach to them. A focus lapse becomes "I'm ruining my child." A messy workspace becomes "I'm incompetent." A meltdown becomes "This will never get better."</p>
+        <div class="highlight-box">
+          <p><strong>The key insight:</strong> These appraisals make your brain perceive a <em>current threat</em> — even when you're physically safe. This triggers the same fight-or-flight response as genuine danger, flooding your body with stress hormones and shutting down your ability to think, plan, or teach effectively.</p>
+        </div>
+      </div>
+
+      <div class="content-block">
+        <h2 class="block-heading">The shift: from "mental defeat" to "systemic observer"</h2>
+        <p class="block-body">"Mental defeat" is the sense that you've lost all control — that you are the problem, not the situation. The antidote is becoming a <strong>systemic observer</strong>: someone who watches the chaos with curiosity rather than judgment.</p>
+        <p class="block-body" style="margin-top:0.75rem;">You are not a "bad parent." You are a <strong>complex system</strong> — brain, body, history, context — that is currently overloaded. Systems can be recalibrated. Identities take years to shift. That distinction matters enormously.</p>
+      </div>
+
+      <div class="content-block">
+        <h2 class="block-heading">The cognitive updating framework</h2>
+        <p class="block-body" style="margin-bottom:1rem;">Below are the most common "old scripts" ADHD parents carry — alongside the evidence-based updates that replace them. Read each row slowly. Notice which ones land for you.</p>
+        <table class="reframe-table">
+          <thead><tr><th>Old Meaning (The "Then" Script)</th><th>Updated Meaning (The "Now" Evidence)</th></tr></thead>
+          <tbody>
+            <tr><td class="old-thought">"I am a failure because I lost focus."</td><td class="new-thought">"Losing focus is a symptom of an overloaded system — not a character flaw. Systems can be adjusted."</td></tr>
+            <tr><td class="old-thought">"This struggle means my child will never learn."</td><td class="new-thought">"This is one difficult moment in thousands. It tells me nothing about my child's long-term trajectory."</td></tr>
+            <tr><td class="old-thought">"I'm a messy, disorganised parent and that makes me a bad teacher."</td><td class="new-thought">"My worth as a parent is not determined by my ADHD symptoms. Being present and trying is what matters."</td></tr>
+            <tr><td class="old-thought">"I always ruin things when I get overwhelmed."</td><td class="new-thought">"I have survived every overwhelmed moment so far. That's evidence of resilience, not weakness."</td></tr>
+            <tr><td class="old-thought">"Other parents don't struggle like this — something is wrong with me."</td><td class="new-thought">"Other parents don't share their worst moments. My struggle is common, human, and addressable."</td></tr>
+            <tr><td class="old-thought">"My ADHD has permanently damaged our relationship."</td><td class="new-thought">"Relationships are built over time. Today's difficult session doesn't erase the love, care, and effort of every other day."</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="tool-box">
+        <div class="tool-box-header">
+          <div class="tool-icon coral">💭</div>
+          <div>
+            <div class="tool-title">Live Reframe Practice</div>
+            <div class="tool-desc">Type your own negative thought and get a personalised reframe</div>
+          </div>
+        </div>
+        <label class="tool-label">Your current negative thought</label>
+        <textarea class="tool-textarea" id="lesson-rt-input" placeholder="e.g. I shouted at my child today and I can't forgive myself…"></textarea>
+        <button class="tool-btn" onclick="lessonReframe()">Reframe this thought →</button>
+        <div class="tool-result" id="lesson-rt-result"><p id="lesson-rt-output"></p></div>
+      </div>
+    `
+  },
+  {
+    module: 'Module 1 · The Internal Compass',
+    title: 'Normalising the Chaos',
+    intro: 'Your focus lapses, emotional floods, and high stress levels are not signs of incompetence. They are the predictable outputs of a system that is doing its best under extraordinary pressure.',
+    content: `
+      <div class="content-block">
+        <h2 class="block-heading">What "normalising" actually means</h2>
+        <p class="block-body">Normalising isn't about lowering standards or excusing behaviour. It's about <strong>accurate attribution</strong> — understanding why something is happening so you can address the real cause rather than attacking yourself.</p>
+        <p class="block-body" style="margin-top:0.75rem;">When your brain is in ADHD-overload, the prefrontal cortex — the part responsible for planning, patience, and emotional regulation — is running on fumes. Your reactions in these moments are not you at your worst. They are a neurological event happening <em>to</em> you, not <em>by</em> you.</p>
+      </div>
+
+      <div class="content-block">
+        <h2 class="block-heading">The three maintenance loops</h2>
+        <p class="block-body" style="margin-bottom:1rem;">The Ehlers and Clark model identifies three interacting factors that keep distress alive. Recognising them in your own life is the first step to disrupting them:</p>
+        <div class="question-flow">
+          <div class="q-step" onclick="toggleQ(this)">
+            <div class="q-step-header">
+              <div class="q-num">1</div>
+              <div class="q-question">Negative Appraisals — the meaning-making machine</div>
+              <div class="q-arrow">▼</div>
+            </div>
+            <div class="q-answer">These are the personal interpretations you give to difficult moments. <strong>"I am fundamentally incompetent"</strong> or <strong>"my child's ADHD has ruined our future."</strong> These appraisals don't feel like opinions — they feel like facts. That's what makes them so powerful and so important to challenge. They create a sense of enduring threat that keeps your nervous system on high alert.</div>
+          </div>
+          <div class="q-step" onclick="toggleQ(this)">
+            <div class="q-step-header">
+              <div class="q-num">2</div>
+              <div class="q-question">Poorly processed memories — living in "nowness"</div>
+              <div class="q-arrow">▼</div>
+            </div>
+            <div class="q-answer">Memories of difficult parenting moments are often <strong>unprocessed</strong> — they sit outside the normal flow of your autobiographical memory, disconnected from context and time. This is why a specific sound (your child's high-pitched scream) or sight (a chaotic kitchen) can catapult you straight back into a past moment of defeat. The memory isn't filed as "something that happened." It's filed as "something that is happening right now." This is called <em>nowness</em>.</div>
+          </div>
+          <div class="q-step" onclick="toggleQ(this)">
+            <div class="q-step-header">
+              <div class="q-num">3</div>
+              <div class="q-question">Dysfunctional coping strategies — the safety behaviours that backfire</div>
+              <div class="q-arrow">▼</div>
+            </div>
+            <div class="q-answer">In an attempt to manage the perceived threat, most ADHD parents develop coping behaviours that feel helpful but actually <strong>maintain the problem</strong>. Examples include hypervigilance (scanning constantly for the next crisis), over-controlling behaviour (trying to eliminate all unpredictability), thought suppression (trying not to think distressing thoughts), and rumination (replaying difficult moments in search of a way to undo them). Each of these behaviours <em>prevents</em> the updating of the distressing memory and its meaning.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="content-block">
+        <h2 class="block-heading">Label it as a symptom — not a failing</h2>
+        <p class="block-body">The single most powerful thing you can do in an overwhelming moment is this: <strong>name what's happening.</strong> Not "I'm losing it" — but "my nervous system is responding to a perceived threat." Not "I'm a terrible parent" — but "my appraisal system is overactive right now."</p>
+        <div class="info-box">
+          <p>This is called <strong>cognitive defusion</strong> — creating distance between you and your thoughts so they lose their automatic grip. Research consistently shows that labelling an emotional state reduces its intensity by activating the prefrontal cortex and dampening the amygdala's threat response.</p>
+        </div>
+        <p class="block-body">Try it right now. Think of your most recent difficult parenting moment. Instead of "I failed," try saying: <em>"My system was overloaded and responded with a stress reaction. That is understandable and workable."</em> Notice the difference in your body.</p>
+      </div>
+
+      <div class="content-block">
+        <h2 class="block-heading">The "round arrow" trap</h2>
+        <p class="block-body">The Ehlers and Clark model uses a "round arrow" to illustrate how dysfunctional behaviours create a self-perpetuating cycle. Here's how it plays out for ADHD parents:</p>
+        <ol class="step-list">
+          <li class="step-item"><strong>Trigger</strong> — Child has a meltdown during homework time</li>
+          <li class="step-item"><strong>Appraisal</strong> — "I can't handle this. I'm going to damage them permanently."</li>
+          <li class="step-item"><strong>Threat response</strong> — Emotional flooding, voice raises, body tenses</li>
+          <li class="step-item"><strong>Safety behaviour</strong> — Shouting to regain control, leaving the room, or shutting down emotionally</li>
+          <li class="step-item"><strong>Consequence</strong> — Situation resolves short-term, but the memory is filed as "dangerous." The appraisal is reinforced. The cycle repeats — with stronger emotional force next time.</li>
+        </ol>
+        <p class="block-body" style="margin-top:1rem;"><strong>Breaking the round arrow</strong> requires interrupting the cycle at any point — ideally at the appraisal stage, before the threat response escalates. That's what this programme equips you to do.</p>
+      </div>
+    `
+  },
+  {
+    module: 'Module 1 · The Internal Compass',
+    title: 'The Power of Curiosity',
+    intro: 'Instead of fighting your thoughts, you can become a curious observer of them. The Socratic method — asking targeted questions — is one of the most powerful tools for cognitive change.',
+    content: `
+      <div class="content-block">
+        <h2 class="block-heading">Why curiosity works where willpower fails</h2>
+        <p class="block-body">Willpower says: "Stop thinking that. You're wrong." Curiosity says: "Interesting — what's the evidence for that thought? What would a friend say?" The difference isn't just tone. It's <strong>neurological</strong>.</p>
+        <p class="block-body" style="margin-top:0.75rem;">Willpower activates the stress response — which is already overloaded. Curiosity activates the exploratory system, which naturally dampens threat perception. When you approach your worst thoughts with genuine interest rather than combat, they lose their power faster and more lastingly than any act of suppression.</p>
+      </div>
+
+      <div class="content-block">
+        <h2 class="block-heading">The Socratic questioning method for ADHD parents</h2>
+        <p class="block-body" style="margin-bottom:1rem;">Use this sequence whenever you notice a distressing thought taking hold. Work through each question in order. Don't rush — the pause between questions is where the shift happens.</p>
+        <div class="question-flow">
+          <div class="q-step" onclick="toggleQ(this)">
+            <div class="q-step-header">
+              <div class="q-num">Q1</div>
+              <div class="q-question">"What specific evidence supports this thought?"</div>
+              <div class="q-arrow">▼</div>
+            </div>
+            <div class="q-answer">List only <em>concrete facts</em> — not feelings, not predictions, not what you fear. "I raised my voice once this week" is evidence. "I always ruin everything" is an interpretation. Force yourself to deal only in verifiable events. You'll often find the evidence is far thinner than the thought suggests.</div>
+          </div>
+          <div class="q-step" onclick="toggleQ(this)">
+            <div class="q-step-header">
+              <div class="q-num">Q2</div>
+              <div class="q-question">"What evidence contradicts this thought?"</div>
+              <div class="q-arrow">▼</div>
+            </div>
+            <div class="q-answer">Now list the evidence on the other side. Did your child laugh with you this week? Did they eat the food you prepared? Did you show up — physically, emotionally — even when it was hard? ADHD brains have a <em>negativity bias on steroids</em> — they filter in confirming evidence and filter out contradicting evidence. This question forces the filter open.</div>
+          </div>
+          <div class="q-step" onclick="toggleQ(this)">
+            <div class="q-step-header">
+              <div class="q-num">Q3</div>
+              <div class="q-question">"What would I say to a friend in this exact situation?"</div>
+              <div class="q-arrow">▼</div>
+            </div>
+            <div class="q-answer">This is the most powerful question. Imagine your closest friend — someone you love — told you they'd lost focus during a teaching session, raised their voice, or felt completely overwhelmed. Would you tell them they were ruining their child? Or would you say: "You're exhausted, you're trying your best, this is genuinely hard, and one bad moment doesn't define you"? Apply that same voice to yourself.</div>
+          </div>
+          <div class="q-step" onclick="toggleQ(this)">
+            <div class="q-step-header">
+              <div class="q-num">Q4</div>
+              <div class="q-question">"What is the most realistic, balanced view of this situation?"</div>
+              <div class="q-arrow">▼</div>
+            </div>
+            <div class="q-answer">Not toxic positivity ("everything is fine!") — but accurate proportion. "I had a difficult session. My child was frustrated. I lost my patience. These things happen to good parents. What can I do differently next time?" This balanced view is what your brain needs to file the experience as <em>processed history</em> rather than ongoing threat.</div>
+          </div>
+          <div class="q-step" onclick="toggleQ(this)">
+            <div class="q-step-header">
+              <div class="q-num">Q5</div>
+              <div class="q-question">"What is the effect of believing this thought?"</div>
+              <div class="q-arrow">▼</div>
+            </div>
+            <div class="q-answer">This is often the question that breaks the loop. Ask: "If I continue to believe I am a fundamentally bad parent, what will I do? How will I show up?" The answer usually reveals that the thought is actively harming your parenting — not protecting it. Believing you're incompetent makes you <em>act</em> more incompetently. The thought is not a truth — it's a handicap.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tool-box">
+        <div class="tool-box-header">
+          <div class="tool-icon purple">🧠</div>
+          <div>
+            <div class="tool-title">Live Socratic Practice</div>
+            <div class="tool-desc">Work through a real thought right now</div>
+          </div>
+        </div>
+        <label class="tool-label">What thought is bothering you?</label>
+        <textarea class="tool-textarea" id="soc-lesson-input" placeholder="Write any distressing thought you're having about your parenting…" rows="2"></textarea>
+        <button class="tool-btn" onclick="startLessonSocratic()" style="background:var(--purple);">Start Guided Inquiry →</button>
+        <div id="soc-lesson-output" style="display:none;margin-top:1.25rem;"></div>
+      </div>
+
+      <div class="content-block" style="margin-top:2rem;">
+        <h2 class="block-heading">The green rabbit experiment</h2>
+        <p class="block-body" style="margin-bottom:1rem;">Before you try to suppress any more difficult thoughts, try this experiment first. It proves — in real time — why suppression makes things worse.</p>
+        <div class="experiment-box">
+          <p class="experiment-prompt">"For the next 30 seconds, do NOT think about a green rabbit sitting next to you."</p>
+          <div id="lesson-rabbit-countdown" style="font-family:var(--serif);font-size:2.5rem;text-align:center;color:var(--purple);display:none;margin:0.5rem 0;"></div>
+          <div class="experiment-btns">
+            <button class="btn-purple" onclick="startLessonRabbit()">Start 30-Second Test</button>
+          </div>
+          <div class="experiment-reveal" id="lesson-rabbit-reveal">
+            <p><strong>The point isn't the rabbit.</strong> The point is what happened to your mind when you tried to avoid it. The ironic process theory (Wegner, 1994) shows that the act of suppressing a thought requires you to <em>monitor</em> for that thought — making it more present, not less. The same thing happens when you tell yourself to "stop worrying" or "just focus." Curiosity and acceptance are the only strategies that work.</p>
+          </div>
+        </div>
+      </div>
+    `
+  },
+  {
+    module: 'Module 1 · The Internal Compass',
+    title: 'Reclaiming Your Life',
+    intro: 'One of the most insidious effects of ADHD parenting stress is the slow erosion of your identity. You stop being a person with interests, relationships, and ambitions — and become only a crisis manager.',
+    content: `
+      <div class="content-block">
+        <h2 class="block-heading">The appraisal of "permanent change"</h2>
+        <p class="block-body">Many ADHD parents carry the belief — often unexamined — that their life as they knew it is <strong>over</strong>. That the person they were before the demands became overwhelming no longer exists. This is called the appraisal of <em>permanent change</em>, and it is one of the most damaging beliefs the system works to address.</p>
+        <p class="block-body" style="margin-top:0.75rem;">This appraisal isn't just emotionally painful. It's functionally disabling. When you believe your life is gone, you stop investing in it — which confirms the belief. The solution is behavioural as well as cognitive: we have to <strong>act our way into a new belief</strong> as much as think our way there.</p>
+      </div>
+
+      <div class="content-block">
+        <h2 class="block-heading">Two pathways: Reclaiming or Rebuilding</h2>
+        <p class="block-body" style="margin-bottom:1rem;">Your path forward depends on your history. Both are equally valid — and both work.</p>
+        <div class="approach-grid">
+          <div class="approach-card reclaiming">
+            <div class="tag-pill tag-teal">Reclaiming Life</div>
+            <h4>For adult-onset stressors</h4>
+            <p>You had an identity, interests, and relationships before ADHD parenting became your whole world. These assignments reintroduce what you gave up — the career, the hobby, the friendships, the version of you that existed before the chaos took over.</p>
+            <p style="margin-top:0.75rem;"><strong>First step:</strong> Name one thing you used to love that you've stopped doing. Plan 30 minutes this week to do it — without the child, without the agenda, without guilt.</p>
+          </div>
+          <div class="approach-card rebuilding">
+            <div class="tag-pill tag-amber">Rebuilding Life</div>
+            <h4>For childhood trauma / long-term survival</h4>
+            <p>If you've been in "mental defeat" or survival mode since childhood, there may not be a previous identity to reclaim. This path is about building one from scratch — identifying new goals, new interests, new anchors for who you are beyond your role as a parent.</p>
+            <p style="margin-top:0.75rem;"><strong>First step:</strong> Not "what did I love?" but "what am I even a little curious about?" Follow that thread, however small it is.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="content-block">
+        <h2 class="block-heading">The strategic importance of small steps</h2>
+        <p class="block-body">These assignments work because they provide <strong>experiential evidence</strong> against the appraisal of permanent change. Every time you spend 30 minutes on something you enjoy, your brain registers: "I am more than this crisis. I have a life. I have value outside this role."</p>
+        <p class="block-body" style="margin-top:0.75rem;">Start absurdly small. Not "I'll restart my art practice" but "I'll hold a paintbrush for five minutes." Not "I'll rejoin my book club" but "I'll text one person from it today." The size of the step is irrelevant. The fact of taking it — consistently — is everything.</p>
+        <div class="highlight-box">
+          <p><strong>Why this matters for your child:</strong> When you reclaim your identity, you model something invaluable — that you are a whole person, not just a function. Children with ADHD especially benefit from seeing parents who pursue joy, who have things they love, who exist fully. It teaches them that they can too.</p>
+        </div>
+      </div>
+
+      <div class="tool-box">
+        <div class="tool-box-header">
+          <div class="tool-icon amber">🌱</div>
+          <div>
+            <div class="tool-title">My Reclaiming Plan</div>
+            <div class="tool-desc">Map out your first steps back to yourself</div>
+          </div>
+        </div>
+        <div style="margin-bottom:1rem;">
+          <label class="tool-label">Which pathway is mine?</label>
+          <div style="display:flex;gap:0.75rem;margin-top:0.5rem;">
+            <button class="mood-btn" id="path-reclaim" onclick="selectPath('reclaim')">↩ Reclaiming</button>
+            <button class="mood-btn" id="path-rebuild" onclick="selectPath('rebuild')">🌱 Rebuilding</button>
+          </div>
+        </div>
+        <label class="tool-label">One valued activity I will try this week</label>
+        <input type="text" class="blueprint-input" id="valued-act" placeholder="e.g. 30 minutes sketching on Sunday morning">
+        <label class="tool-label" style="margin-top:1rem;">What might get in the way — and how I'll handle it</label>
+        <textarea class="blueprint-input" id="valued-barrier" rows="2" placeholder="e.g. Guilt — I'll remind myself that caring for me makes me a better parent"></textarea>
+        <button class="tool-btn" style="margin-top:0.75rem;" onclick="saveValued()">Save to Blueprint →</button>
+        <div id="valued-saved" style="display:none;margin-top:0.6rem;font-size:0.84rem;color:var(--teal);font-weight:500;">✓ Added to your Blueprint</div>
+      </div>
+    `
+  },
+  {
+    module: 'Module 2 · Then vs Now',
+    title: 'Stimulus Discrimination',
+    intro: 'Your brain is a pattern-matching machine. When it finds a sensory match between now and a past moment of defeat, it doesn\'t ask questions — it time-travels. Stimulus discrimination teaches your brain to check the date.',
+    content: `
+      <div class="content-block">
+        <h2 class="block-heading">What is "data-driven processing"?</h2>
+        <p class="block-body">In high-stress environments, your brain shifts into a primitive mode: it processes events based on <strong>raw sensory features</strong> rather than context. The sound of your child's high-pitched scream isn't processed as "my frustrated child" — it's processed as "the sound that was present during my worst parenting moment." The visual of a messy kitchen isn't "untidiness" — it's "the exact visual texture of a time I felt completely defeated."</p>
+        <p class="block-body" style="margin-top:0.75rem;">This is called <em>perceptual priming</em>, and it means subtle triggers — seemingly "out of the blue" — can cause a full-body reexperiencing of past distress. You're not overreacting. You're time-travelling.</p>
+      </div>
+
+      <div class="content-block">
+        <h2 class="block-heading">The Then vs Now procedure</h2>
+        <p class="block-body" style="margin-bottom:1rem;">This three-step procedure breaks the link between present trigger and past defeat:</p>
+        <ol class="step-list">
+          <li class="step-item">
+            <strong>Contextual Differentiation</strong>
+            Learn to identify specifically how the "Now" context is safely different from the "Then" context. This is not positive thinking — it's <em>accurate thinking.</em> The child screaming at a game is different from the child screaming during a crisis. The messy kitchen today is different from the messy kitchen that was present when you felt truly helpless. How exactly are they different?
+          </li>
+          <li class="step-item">
+            <strong>Intentional Introduction</strong>
+            In a safe context (ideally with a therapist or trusted person initially), deliberately expose yourself to the sensory trigger. This interrupts the automatic threat response by proving — in real time — that the trigger does not carry its original danger. The trigger is just a sound. Just a sight. Just a sensation.
+          </li>
+          <li class="step-item">
+            <strong>Real-World Application</strong>
+            When triggers arise naturally at home, practise "spotting" them. Name them: "This is a trigger. This is my brain pattern-matching. This is not the 'Then.'" Then ground yourself immediately — see the grounding strategies in the next lesson.
+          </li>
+        </ol>
+      </div>
+
+      <div class="content-block">
+        <h2 class="block-heading">A worked example</h2>
+        <div class="then-now-grid">
+          <div class="then-col">
+            <div class="tn-label">Then</div>
+            <div class="tn-item">My child is screaming at full volume</div>
+            <div class="tn-item">The kitchen is chaotic — dishes everywhere</div>
+            <div class="tn-item">I have no plan for what comes next</div>
+            <div class="tn-item">I am alone, nobody is helping</div>
+            <div class="tn-item">I feel trapped and out of control</div>
+          </div>
+          <div class="then-now-divider">→</div>
+          <div class="now-col">
+            <div class="tn-label">Now</div>
+            <div class="tn-item">My child is frustrated with their game — specific, bounded</div>
+            <div class="tn-item">The kitchen is untidy, but I can leave it — it's not a threat</div>
+            <div class="tn-item">I have this framework — I have a plan</div>
+            <div class="tn-item">I have a community. I have this resource. I am not alone.</div>
+            <div class="tn-item">I can walk to another room. I am not trapped.</div>
+          </div>
+        </div>
+        <div class="info-box" style="margin-top:1rem;">
+          <p><strong>The "So What?"</strong> — Every sensory similarity between Then and Now is real. Your brain is not making it up. But the <em>context</em> and <em>meaning</em> are completely different. Stimulus discrimination teaches your brain to use context, not just sensation, to decide how to respond.</p>
+        </div>
+      </div>
+
+      <div class="tool-box">
+        <div class="tool-box-header">
+          <div class="tool-icon amber">⚡</div>
+          <div>
+            <div class="tool-title">My Then vs Now Map</div>
+            <div class="tool-desc">Map a specific trigger right now</div>
+          </div>
+        </div>
+        <label class="tool-label">What triggered me recently?</label>
+        <input class="blueprint-input" type="text" id="tnm-trigger" placeholder="e.g. My child's high-pitched whining">
+        <label class="tool-label" style="margin-top:1rem;">What past moment does it remind me of?</label>
+        <input class="blueprint-input" type="text" id="tnm-then" placeholder="e.g. The afternoon everything fell apart last term">
+        <label class="tool-label" style="margin-top:1rem;">How is right now actually different?</label>
+        <textarea class="blueprint-input" id="tnm-now" rows="3" placeholder="List as many differences as you can — physical, emotional, contextual…"></textarea>
+        <button class="tool-btn" onclick="saveTNMap()" style="margin-top:0.75rem;background:var(--amber);">Lock In the Difference</button>
+        <div id="tnm-result" class="tool-result" style="background:var(--amber-light);border-color:var(--amber);display:none;">
+          <p id="tnm-output" style="color:#412402;"></p>
+        </div>
+      </div>
+    `
+  },
+  {
+    module: 'Module 2 · Then vs Now',
+    title: 'Grounding Strategies',
+    intro: 'Grounding is the art of using the present moment — your body, your senses, your immediate environment — to anchor yourself when your brain tries to time-travel to a past defeat.',
+    content: `
+      <div class="content-block">
+        <h2 class="block-heading">Why grounding works</h2>
+        <p class="block-body">When you are in a triggered state, the part of your brain responsible for context and time (the hippocampus) is temporarily outgunned by the threat-response system (the amygdala). Grounding techniques work by <strong>feeding the hippocampus real-time sensory data</strong> — essentially waking it back up and helping it reassert context over raw sensation.</p>
+        <p class="block-body" style="margin-top:0.75rem;">The key principle is <strong>physical incompatibility</strong>: you cannot simultaneously feel paralysed by a past event and actively engage with the present world. The body proves the past is over.</p>
+      </div>
+
+      <div class="content-block">
+        <h2 class="block-heading">Your grounding checklist</h2>
+        <p class="block-body" style="margin-bottom:1rem;">Use any of these strategies when a trigger hits. Check the ones you've tried — and the ones that worked best.</p>
+        <ul class="checklist" id="grounding-checklist">
+          <li class="check-item">
+            <div class="check-box" onclick="toggleCheck(this)"></div>
+            <div class="check-text"><strong>Physical touch and temperature</strong>Squeeze a stress ball, hold something cold (like a glass of water), or press your feet firmly into the floor. The sensation confirms: your body is here, now, safe.</div>
+          </li>
+          <li class="check-item">
+            <div class="check-box" onclick="toggleCheck(this)"></div>
+            <div class="check-text"><strong>Controlled movement</strong>Walk around the room. Jump gently on the spot. Shake out your hands. This is especially important if you felt trapped or paralysed during the original difficult moment — the movement is living proof that you are not.</div>
+          </li>
+          <li class="check-item">
+            <div class="check-box" onclick="toggleCheck(this)"></div>
+            <div class="check-text"><strong>Visual anchoring</strong>Find 5 specific, minor details in the room that did NOT exist in the original difficult moment. A specific mug on the counter. A particular plant on the windowsill. The colour of a new cushion. Each one is evidence that this is "Now," not "Then."</div>
+          </li>
+          <li class="check-item">
+            <div class="check-box" onclick="toggleCheck(this)"></div>
+            <div class="check-text"><strong>5-4-3-2-1 Sensory Inventory</strong>Name 5 things you can see, 4 you can touch, 3 you can hear, 2 you can smell, 1 you can taste. This activates all sensory channels simultaneously, overwhelming the brain's attempt to retreat to the past.</div>
+          </li>
+          <li class="check-item">
+            <div class="check-box" onclick="toggleCheck(this)"></div>
+            <div class="check-text"><strong>Name the date and place</strong>Say out loud or write down: "Today is [date]. I am in [location]. I am [age] years old. The situation is [brief description]. It is safe." The specificity matters — vague reassurance doesn't cut through to the hippocampus the way concrete facts do.</div>
+          </li>
+          <li class="check-item">
+            <div class="check-box" onclick="toggleCheck(this)"></div>
+            <div class="check-text"><strong>Slow breathing with extended exhale</strong>Breathe in for 4 counts, hold for 2, exhale for 6. The extended exhale activates the parasympathetic nervous system directly. Three cycles is usually enough to shift your physiological state measurably.</div>
+          </li>
+          <li class="check-item">
+            <div class="check-box" onclick="toggleCheck(this)"></div>
+            <div class="check-text"><strong>The "Then vs Now" verbal statement</strong>Say to yourself: "That was Then. This is Now. The differences are [list 3 specific differences]. I am safe in the Now." Repetition matters — do it until your body starts to believe what your mind already knows.</div>
+          </li>
+          <li class="check-item">
+            <div class="check-box" onclick="toggleCheck(this)"></div>
+            <div class="check-text"><strong>Engage a different cognitive task</strong>Do a simple mental arithmetic problem (count back from 100 in 7s). Name all the countries you can think of starting with S. Recite lyrics from a familiar song. Engaging working memory with a neutral task interrupts the intrusive processing.</div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="tool-box">
+        <div class="tool-box-header">
+          <div class="tool-icon teal">⏱</div>
+          <div>
+            <div class="tool-title">60-Second Emergency Reset</div>
+            <div class="tool-desc">Guided grounding for right now, in this moment</div>
+          </div>
+        </div>
+        <div id="l-grounding-state">
+          <p style="font-size:0.88rem;color:var(--ink-muted);line-height:1.6;margin-bottom:1rem;">If you are triggered right now — or want to practise for when you are — press start.</p>
+          <button class="tool-btn" onclick="startGrounding2()">Start 60-Second Reset</button>
+        </div>
+        <div id="l-grounding-active" style="display:none;text-align:center;">
+          <div class="experiment-timer" id="l-g-timer" style="color:var(--teal);">60</div>
+          <p id="l-g-prompt" style="font-size:0.95rem;color:var(--ink-muted);line-height:1.6;min-height:60px;font-style:italic;"></p>
+          <button class="btn-secondary" style="margin-top:0.75rem;" onclick="stopGrounding2()">Stop</button>
+        </div>
+      </div>
+    `
+  },
+  {
+    module: 'Module 3 · Memory Work',
+    title: 'Finding Your Hot Spots',
+    intro: 'A "hot spot" is the peak moment within a difficult memory — the precise point at which distress is highest and the sense of "nowness" is most intense. Finding and naming your hot spots is the first step to defusing them.',
+    content: `
+      <div class="content-block">
+        <h2 class="block-heading">What makes a memory a "hot spot"?</h2>
+        <p class="block-body">Not all moments within a difficult memory are equal. The hot spot is the specific instant that carries the most threat — the moment the screaming reached a peak, the moment you felt yourself losing control, the moment you looked in your child's eyes and felt you had failed them.</p>
+        <p class="block-body" style="margin-top:0.75rem;">Hot spots are maintained by three things:</p>
+        <ul style="margin-top:0.75rem;padding-left:1.5rem;font-size:0.9rem;color:var(--ink-muted);line-height:2;">
+          <li>The <strong>original threatening meaning</strong> attached to the moment ("I am dangerous to my child")</li>
+          <li>The lack of <strong>updated information</strong> from what came after (the memory is frozen at its worst point)</li>
+          <li>The absence of a <strong>clear temporal boundary</strong> — the brain doesn't know the event is over</li>
+        </ul>
+      </div>
+
+      <div class="content-block">
+        <h2 class="block-heading">The two approaches to hot spot work</h2>
+        <table class="reframe-table">
+          <thead><tr><th>Method</th><th>Best For</th><th>How It Works</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><strong>Imaginal Reliving</strong></td>
+              <td>Standard presentations with access to emotions</td>
+              <td>You narrate the memory in present tense, as if it's happening now, noticing thoughts and feelings at each moment — especially at the hot spot.</td>
+            </tr>
+            <tr>
+              <td><strong>Narrative Writing</strong></td>
+              <td>Strong dissociation, physical reactions, gaps in memory</td>
+              <td>You write the account of the memory, which creates structure and distance. The written form allows the memory to be organised into a timeline with a clear beginning and end.</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="info-box" style="margin-top:1rem;">
+          <p><strong>Important:</strong> Memory work with intense hot spots is ideally done with the support of a trained therapist. This module teaches you to <em>identify</em> your hot spots and begin the updating process — but if you find this material activating or overwhelming, please work with a professional. You deserve proper support.</p>
+        </div>
+      </div>
+
+      <div class="content-block">
+        <h2 class="block-heading">Identifying your parenting hot spots</h2>
+        <p class="block-body">Think about the difficult parenting memories you carry. For each one, ask:</p>
+        <div class="question-flow">
+          <div class="q-step" onclick="toggleQ(this)">
+            <div class="q-step-header">
+              <div class="q-num">1</div>
+              <div class="q-question">Which moment in this memory feels most "stuck"?</div>
+              <div class="q-arrow">▼</div>
+            </div>
+            <div class="q-answer">Identify the specific instant — not the whole event. Not "when my child had a meltdown" but "the moment I heard my voice change and I couldn't stop it." Precision matters. The hot spot is often just a few seconds long.</div>
+          </div>
+          <div class="q-step" onclick="toggleQ(this)">
+            <div class="q-step-header">
+              <div class="q-num">2</div>
+              <div class="q-question">What meaning did I give to that moment — right then?</div>
+              <div class="q-arrow">▼</div>
+            </div>
+            <div class="q-answer">Not what you think now — what you thought <em>in that second.</em> Often it's wordless, or barely formed: a flash of "I've broken this," or "I'm exactly like [the parent I never wanted to be]," or "This is permanent." Naming the original meaning is essential — because that meaning is what needs updating.</div>
+          </div>
+          <div class="q-step" onclick="toggleQ(this)">
+            <div class="q-step-header">
+              <div class="q-num">3</div>
+              <div class="q-question">What actually happened next — after the hot spot?</div>
+              <div class="q-arrow">▼</div>
+            </div>
+            <div class="q-answer">This is where the updating begins. The memory is often frozen at its worst moment — but the event continued. What happened after? Did the situation resolve? Did you reconnect with your child? Did you survive? The full account of events contains the updating information your brain needs to process the hot spot as <em>past.</em></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tool-box">
+        <div class="tool-box-header">
+          <div class="tool-icon coral">🔥</div>
+          <div>
+            <div class="tool-title">Hot Spot Identifier</div>
+            <div class="tool-desc">Map a specific difficult memory — gently</div>
+          </div>
+        </div>
+        <div class="highlight-box" style="margin-bottom:1.25rem;">
+          <p><strong>Go at your own pace.</strong> If anything here feels too activating, stop, use a grounding strategy from Module 2, and return when ready. There is no rush.</p>
+        </div>
+        <label class="tool-label">Briefly describe the difficult event (what happened)</label>
+        <textarea class="blueprint-input" id="hs-event" rows="3" placeholder="Keep it brief — just the outline of what occurred"></textarea>
+        <label class="tool-label" style="margin-top:1rem;">What was the worst moment? The hot spot?</label>
+        <textarea class="blueprint-input" id="hs-hotspot" rows="2" placeholder="The specific second or few seconds of peak distress"></textarea>
+        <label class="tool-label" style="margin-top:1rem;">What meaning did you give to that moment?</label>
+        <textarea class="blueprint-input" id="hs-meaning" rows="2" placeholder="e.g. 'I am dangerous.' 'I am my mother.' 'This is unforgivable.'"></textarea>
+        <label class="tool-label" style="margin-top:1rem;">What happened AFTER the worst moment?</label>
+        <textarea class="blueprint-input" id="hs-after" rows="3" placeholder="How did it resolve? What did you do? What was your child doing an hour later?"></textarea>
+        <button class="tool-btn" onclick="processHotspot()" style="margin-top:0.75rem;background:var(--coral);">Generate Updating Statement</button>
+        <div class="tool-result" id="hs-result" style="background:var(--coral-light);border-color:var(--coral);display:none;">
+          <p id="hs-output" style="color:#4A1B0C;"></p>
+        </div>
+      </div>
+    `
+  },
+  {
+    module: 'Module 3 · Memory Work',
+    title: 'Memory Updating Procedure',
+    intro: 'The three-step memory updating procedure doesn\'t erase what happened. It gives it a context, a timeline, and an ending — turning an unprocessed "nowness" into a processed "thenness."',
+    content: `
+      <div class="content-block">
+        <h2 class="block-heading">The three-step procedure</h2>
+        <ol class="step-list">
+          <li class="step-item">
+            <strong>Access the hot spot</strong>
+            Bring the worst moment of the memory to mind as clearly as you can — including the original threatening meaning that accompanied it. Don't rush this. The goal is to <em>touch</em> the hot spot, not avoid it.
+          </li>
+          <li class="step-item">
+            <strong>Identify updating information</strong>
+            Find the facts — from the course of events after the hot spot — that contradict the original threatening meaning. "I believed in that moment that I had broken my child permanently. The updating information is: they came to hug me an hour later. They slept soundly. They laughed with me the next morning."
+          </li>
+          <li class="step-item">
+            <strong>Link the meanings</strong>
+            Hold both simultaneously in mind: the original threat meaning AND the updating information. Speak to your past self, if helpful: "Right now it feels like everything is ruined. But in one hour, your child will be asleep and safe. You will still be their parent. This is not the end."
+          </li>
+        </ol>
+      </div>
+
+      <div class="content-block">
+        <h2 class="block-heading">Addressing the "head-heart lag"</h2>
+        <p class="block-body">One of the most frustrating experiences in recovery is knowing intellectually that you are safe — and not feeling it at all. This is called the <em>head-heart lag</em>, and it is completely normal. It does not mean the process isn't working.</p>
+        <p class="block-body" style="margin-top:0.75rem;">Two strategies help bridge this gap:</p>
+        <div class="approach-grid">
+          <div class="approach-card reclaiming">
+            <h4>Imagery Transformation</h4>
+            <p>The persistent image — "my child growing up traumatised" — is transformed into a new image that represents the threat being over. Not toxic optimism, but a realistic alternative: your child, older, doing something ordinary and joyful. Practise holding this new image alongside the original until the emotional charge shifts.</p>
+          </div>
+          <div class="approach-card rebuilding">
+            <h4>Behavioural Experiments</h4>
+            <p>When the body doesn't believe what the mind knows, use movement. If you felt paralysed in a past moment — walk freely now. If you felt trapped — open a door and step through it. If you felt silenced — speak. The body learns through doing, not thinking.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="content-block">
+        <h2 class="block-heading">The site visit technique</h2>
+        <p class="block-body">The final technique for proving the past is over is the <strong>site visit</strong> — either in person or via Google Street View or photographs. Return (literally or virtually) to the location where a difficult parenting moment occurred. Notice what has changed: the colour of the door, new signage, the garden, the layout. Each difference is undeniable sensory proof that time has passed and the event belongs to history.</p>
+        <div class="highlight-box">
+          <p><strong>For parents:</strong> This might be returning to the room where a significant meltdown occurred and noticing what is different — a new piece of furniture, a painting that wasn't there, the changed light at a different time of day. The goal is to accumulate <em>sensory evidence</em> that the "Now" is genuinely separate from the "Then."</p>
+        </div>
+      </div>
+
+      <div class="content-block">
+        <h2 class="block-heading">Your graduation blueprint</h2>
+        <p class="block-body" style="margin-bottom:1rem;">As you complete this system, you graduate with a personal blueprint. It is your evidence that this work happened — and your map for what to do if challenges resurface.</p>
+        <div class="stats-row">
+          <div class="stat-box">
+            <span class="stat-num" style="font-size:1.5rem;">Summary</span>
+            <span class="stat-label">Insights into your specific triggers and updated meanings</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-num" style="font-size:1.5rem;">Strategies</span>
+            <span class="stat-label">A list of grounding techniques that work specifically for you</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-num" style="font-size:1.5rem;">Protocol</span>
+            <span class="stat-label">A setback plan for managing resurfacing symptoms confidently</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tool-box">
+        <div class="tool-box-header">
+          <div class="tool-icon teal">📋</div>
+          <div>
+            <div class="tool-title">Complete My Blueprint</div>
+            <div class="tool-desc">Consolidate everything you've learned</div>
+          </div>
+        </div>
+        <p style="font-size:0.9rem;color:var(--ink-muted);margin-bottom:1rem;">You've completed all 8 lessons. Your Blueprint page is ready to finalise — head there now to record your full recovery summary.</p>
+        <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+          <button class="tool-btn" onclick="showPage('blueprint')">Complete My Blueprint →</button>
+          <button class="btn-secondary" style="font-size:0.88rem;" onclick="window.print()">🖨 Print Certificate</button>
+        </div>
+        <div style="margin-top:1.5rem;padding:1.25rem;background:var(--teal-light);border-radius:var(--radius-sm);border:1px solid rgba(29,158,117,0.2);">
+          <p style="font-size:1rem;color:#085041;font-family:var(--serif);font-style:italic;line-height:1.7;">"Every difficult moment you have survived as a parent is evidence of your resilience — not your failure. You showed up. You worked. That is the whole of it."</p>
+        </div>
+      </div>
+    `
+  }
+];
+
+// ============ RENDER LESSON ============
+function renderLesson(idx) {
+  if (idx < 0) idx = 0;
+  if (idx >= lessons.length) idx = lessons.length - 1;
+  currentLesson = idx;
+  const l = lessons[idx];
+  const area = document.getElementById('lesson-area');
+  area.innerHTML = `
+    <div class="lesson-header">
+      <div class="lesson-module-tag">${l.module}</div>
+      <h1 class="lesson-title">${l.title}</h1>
+      <p class="lesson-intro">${l.intro}</p>
+    </div>
+    ${l.content}
+    <div class="nav-lesson-btns">
+      ${idx > 0 ? `<button class="btn-secondary" onclick="showLesson(${idx-1})">← Previous</button>` : ''}
+      <button class="btn-primary" onclick="completeAndNext(${idx})">${idx < lessons.length-1 ? 'Mark Complete & Continue →' : 'Complete Programme ✓'}</button>
+    </div>
+  `;
+  // Update sidebar
+  document.querySelectorAll('.sidebar-item').forEach((el,i) => {
+    el.classList.toggle('active', i === idx);
+    if(completedLessons.has(i)) el.classList.add('done');
+  });
+  area.scrollTop = 0;
+  window.scrollTo(0,0);
+  // Rebind lesson-specific timers
+  if(document.getElementById('lesson-rabbit-countdown')) {
+    window._lessonRabbitTimer = null;
+  }
+}
+
+function showLesson(idx) {
+  showPage('learn');
+  renderLesson(idx);
+}
+
+function completeAndNext(idx) {
+  completedLessons.add(idx);
+  updateProgress();
+  if(idx < lessons.length-1) {
+    renderLesson(idx+1);
+  } else {
+    showPage('blueprint');
+  }
+}
+
+function updateProgress() {
+  const pct = Math.round((completedLessons.size / lessons.length) * 100);
+  document.getElementById('prog-fill').style.width = pct + '%';
+  document.getElementById('prog-label').textContent = completedLessons.size + ' / ' + lessons.length;
+}
+
+// ============ TOGGLES ============
+function toggleQ(el) { el.classList.toggle('expanded'); }
+function toggleCheck(el) { el.classList.toggle('checked'); }
+
+// ============ REFRAME TOOL ============
+const reframeMap = [
+  { keys: ['fail','failure','failed'], update: 'Struggling is not failing — it is the inevitable friction of a brain working harder than most people will ever understand. Failure would be giving up. You haven\'t.' },
+  { keys: ['ruin','ruining','damage','damaged'], update: 'One difficult session, one raised voice, one moment of overwhelm does not erase the hundreds of moments of love, presence, and effort. The research is clear: what children need most is a parent who keeps trying — and you are doing exactly that.' },
+  { keys: ['never'], update: '"Never" is your brain\'s threat system catastrophising — not reality. The word "never" has no evidence base. What the evidence actually shows is that children with ADHD parents who are engaged and learning (like you are right now) have significantly better outcomes than those whose parents give up.' },
+  { keys: ['bad parent','terrible parent','worst parent'], update: 'The fact that you are here — reading this, reflecting, trying to grow — is itself evidence that you are not a bad parent. Bad parents don\'t seek frameworks for improvement. You are a parent having a hard time. There is a significant difference.' },
+  { keys: ['alone','no one','nobody'], update: 'You are part of a community of parents facing exactly this challenge. You are not alone in this — not in your neurology, not in your struggles, not in your love for your child.' },
+  { keys: ['always','every time'], update: '"Always" is a thinking pattern called overgeneralisation. It takes one painful pattern and stretches it across all of time. In reality, "always" is almost never literally true. Name one time it wasn\'t this way — that counterexample breaks the "always" rule.' },
+  { keys: ['stupid','incompetent','useless'], update: 'Your ADHD is a difference in how your brain processes information — not a measure of your intelligence or capability. Many of the most creative, determined, and empathic parents have ADHD. Those traits are features, not bugs.' },
+];
+
+function doReframe(inputId, outputId, resultId) {
+  const val = document.getElementById(inputId)?.value?.toLowerCase().trim();
+  if (!val) return;
+  let found = reframeMap.find(r => r.keys.some(k => val.includes(k)));
+  let output = found ? found.update : 'Your thought is real and valid — and it also deserves to be examined. Ask yourself: what is the concrete evidence for this belief? What would I say to a friend who thought this about themselves? What happened AFTER the moment this thought comes from?';
+  const outEl = document.getElementById(outputId);
+  const resEl = document.getElementById(resultId);
+  if(outEl) outEl.innerHTML = `<strong>Updated perspective:</strong> ${output}`;
+  if(resEl) resEl.classList.add('show');
+}
+
+function reframeThought() { doReframe('rt-input','rt-output','rt-result'); }
+function lessonReframe() { doReframe('lesson-rt-input','lesson-rt-output','lesson-rt-result'); }
+
+// ============ SOCRATIC ============
+const socraticQs = [
+  (s) => `What specific, factual evidence supports the belief that "${s}" — not feelings, not fears, just concrete verifiable events?`,
+  (s) => `What evidence would contradict that belief? Think of moments — even small ones — where the opposite might have been true.`,
+  () => `What would you say to a close friend if they told you they believed that about themselves as a parent?`,
+  () => `What is the most realistic, balanced view of this situation — acknowledging the difficulty without catastrophising it?`,
+  () => `If you continue to believe this thought, what will it cost you — in your parenting, your wellbeing, your relationship with your child?`,
+  () => `What is the one small step you could take today that would give you evidence against this belief?`
+];
+
+function startSocratic() {
+  const val = document.getElementById('soc-input')?.value?.trim();
+  if (!val) return;
+  const container = document.getElementById('soc-questions');
+  container.innerHTML = socraticQs.map((q,i) => `
+    <div class="q-step" style="margin-bottom:0.75rem;" onclick="toggleQ(this)">
+      <div class="q-step-header">
+        <div class="q-num">${i+1}</div>
+        <div class="q-question">${q(val)}</div>
+        <div class="q-arrow">▼</div>
+      </div>
+      <div class="q-answer">
+        <textarea class="tool-textarea" style="margin-top:0;" rows="2" placeholder="Reflect and write your answer here…"></textarea>
+      </div>
+    </div>
+  `).join('');
+  container.style.display = 'block';
+}
+
+function startLessonSocratic() {
+  const val = document.getElementById('soc-lesson-input')?.value?.trim();
+  if (!val) return;
+  const container = document.getElementById('soc-lesson-output');
+  container.innerHTML = socraticQs.map((q,i) => `
+    <div class="q-step" style="margin-bottom:0.75rem;${i===0?'':''}">
+      <div class="q-step-header" onclick="toggleQ(this.closest('.q-step'))">
+        <div class="q-num">${i+1}</div>
+        <div class="q-question">${q(val)}</div>
+        <div class="q-arrow">▼</div>
+      </div>
+      <div class="q-answer">
+        <textarea class="tool-textarea" style="margin-top:0;" rows="2" placeholder="Write your reflection…"></textarea>
+      </div>
+    </div>
+  `).join('');
+  container.style.display = 'block';
+  document.querySelector('#soc-lesson-output .q-step').classList.add('expanded');
+}
+
+// ============ GROUNDING TIMER ============
+const groundingPrompts = [
+  'Feel your feet on the floor. Press down firmly. You are here, now.',
+  'Name 5 things you can see in the room right now. Take your time.',
+  'Breathe in slowly for 4 counts... hold for 2... exhale for 6.',
+  'Touch something near you. Notice its texture, temperature, weight.',
+  'Name 3 sounds you can hear — separate them, identify each one.',
+  'Say to yourself: "That was Then. This is Now. I am safe."',
+  'Breathe in again for 4... hold... exhale fully for 6.',
+  'Look for something blue. Something wooden. Something soft.',
+  'You are doing well. Keep breathing. This moment will pass.',
+  'Final breath: in deeply... hold... release everything.',
+];
+
+function startGrounding() {
+  document.getElementById('grounding-state').style.display = 'none';
+  document.getElementById('grounding-active').style.display = 'block';
+  runTimer('g-timer', 'g-prompt', groundingPrompts, () => {
+    document.getElementById('grounding-active').style.display = 'none';
+    document.getElementById('grounding-state').innerHTML = '<p style="color:var(--teal);font-weight:500;font-size:0.9rem;">✓ Reset complete. Notice how you feel.</p><button class="tool-btn" style="margin-top:0.75rem;" onclick="startGrounding()">Do it again</button>';
+    document.getElementById('grounding-state').style.display = 'block';
+  });
+}
+function stopGrounding() {
+  clearInterval(groundingTimer); groundingTimer = null;
+  document.getElementById('grounding-active').style.display = 'none';
+  document.getElementById('grounding-state').style.display = 'block';
+}
+
+function startGrounding2() {
+  document.getElementById('l-grounding-state').style.display = 'none';
+  document.getElementById('l-grounding-active').style.display = 'block';
+  runTimer('l-g-timer', 'l-g-prompt', groundingPrompts, () => {
+    document.getElementById('l-grounding-active').style.display = 'none';
+    document.getElementById('l-grounding-state').innerHTML = '<p style="color:var(--teal);font-weight:500;font-size:0.9rem;">✓ Reset complete. Notice how you feel now.</p><button class="tool-btn" style="margin-top:0.75rem;" onclick="startGrounding2()">Try again</button>';
+    document.getElementById('l-grounding-state').style.display = 'block';
+  });
+}
+function stopGrounding2() {
+  clearInterval(groundingTimer); groundingTimer = null;
+  document.getElementById('l-grounding-active').style.display = 'none';
+  document.getElementById('l-grounding-state').style.display = 'block';
+}
+
+function runTimer(timerId, promptId, prompts, onDone) {
+  let secs = 60; let promptIdx = 0;
+  document.getElementById(promptId).textContent = prompts[0];
+  clearInterval(groundingTimer);
+  groundingTimer = setInterval(() => {
+    secs--;
+    document.getElementById(timerId).textContent = secs;
+    const newPromptIdx = Math.floor((60-secs) / 6);
+    if(newPromptIdx !== promptIdx && newPromptIdx < prompts.length) {
+      promptIdx = newPromptIdx;
+      document.getElementById(promptId).textContent = prompts[promptIdx];
+    }
+    if(secs <= 0) { clearInterval(groundingTimer); onDone(); }
+  }, 1000);
+}
+
+// ============ RABBIT EXPERIMENT ============
+function startRabbit() {
+  const cd = document.getElementById('rabbit-countdown');
+  const reveal = document.getElementById('rabbit-reveal');
+  cd.style.display = 'block'; reveal.classList.remove('show');
+  let s = 30;
+  cd.textContent = s;
+  clearInterval(rabbitTimer);
+  rabbitTimer = setInterval(() => {
+    s--;
+    cd.textContent = s;
+    if(s <= 0) { clearInterval(rabbitTimer); reveal.classList.add('show'); cd.textContent = '🐰'; }
+  }, 1000);
+}
+
+function startLessonRabbit() {
+  const cd = document.getElementById('lesson-rabbit-countdown');
+  const reveal = document.getElementById('lesson-rabbit-reveal');
+  if(!cd || !reveal) return;
+  cd.style.display = 'block'; reveal.classList.remove('show');
+  let s = 30;
+  cd.textContent = s;
+  clearInterval(window._lessonRabbitTimer);
+  window._lessonRabbitTimer = setInterval(() => {
+    s--;
+    cd.textContent = s;
+    if(s <= 0) { clearInterval(window._lessonRabbitTimer); reveal.classList.add('show'); cd.textContent = '🐰'; }
+  }, 1000);
+}
+
+// ============ THEN NOW ============
+function doThenNow() {
+  const t1 = document.getElementById('tnc-1')?.value.trim();
+  const t2 = document.getElementById('tnc-2')?.value.trim();
+  const t3 = document.getElementById('tnc-3')?.value.trim();
+  if (!t1 && !t3) return;
+  const output = `<strong>Your grounding statement:</strong><br><br>"Right now, I am triggered by <em>${t1 || 'a present situation'}</em>. This reminds me of <em>${t2 || 'a past moment'}</em>. But I know these are different because: <em>${t3 || 'the present is not the past'}</em>. That was Then. This is Now. I am safe in the Now."`;
+  document.getElementById('tnc-output').innerHTML = output;
+  document.getElementById('tnc-result').classList.add('show');
+}
+
+function saveTNMap() {
+  const trigger = document.getElementById('tnm-trigger')?.value.trim();
+  const now = document.getElementById('tnm-now')?.value.trim();
+  const output = `<strong>Locked in.</strong> When you feel triggered by <em>${trigger || 'this trigger'}</em>, remind yourself: "${now || 'the present is different from the past.'}" Save this phrase where you can find it quickly.`;
+  document.getElementById('tnm-output').innerHTML = output;
+  document.getElementById('tnm-result').style.display = 'block';
+}
+
+// ============ HOT SPOT ============
+function processHotspot() {
+  const event = document.getElementById('hs-event')?.value.trim();
+  const hotspot = document.getElementById('hs-hotspot')?.value.trim();
+  const meaning = document.getElementById('hs-meaning')?.value.trim();
+  const after = document.getElementById('hs-after')?.value.trim();
+  if (!hotspot) return;
+  const output = `<strong>Your memory updating statement:</strong><br><br>At the worst moment — <em>${hotspot || 'the hot spot'}</em> — I believed: "<em>${meaning || 'a threatening meaning'}</em>." <br><br>But here is what I now know is also true: <em>${after || 'the event ended and I survived it'}</em>. The event is over. I lived through it. My child is here. I am here. This memory belongs to the past.`;
+  document.getElementById('hs-output').innerHTML = output;
+  document.getElementById('hs-result').style.display = 'block';
+}
+
+// ============ MOOD ============
+function selectMood(el, mood) {
+  document.querySelectorAll('#mood-selector .mood-btn').forEach(b => b.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedMood = mood;
+}
+function logMood() {
+  const note = document.getElementById('mood-note')?.value.trim();
+  if (!selectedMood) return;
+  const entry = { type:'mood', mood: selectedMood, note, date: new Date().toLocaleString() };
+  journalEntries.unshift(entry);
+  renderJournal();
+  document.getElementById('mood-confirm').style.display = 'block';
+  setTimeout(() => document.getElementById('mood-confirm').style.display = 'none', 3000);
+  document.getElementById('mood-note').value = '';
+}
+
+// ============ JOURNAL ============
+function selectJournalMood(el, mood) {
+  document.querySelectorAll('#journal-mood-selector .mood-btn').forEach(b => b.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedJournalMood = mood;
+}
+
+function addJournalEntry() {
+  const txt = document.getElementById('journal-input')?.value.trim();
+  if (!txt) return;
+  journalEntries.unshift({ type:'journal', text: txt, mood: selectedJournalMood, date: new Date().toLocaleString() });
+  renderJournal();
+  document.getElementById('journal-input').value = '';
+}
+
+function renderJournal() {
+  const list = document.getElementById('journal-list');
+  if (!list) return;
+  if (!journalEntries.length) {
+    list.innerHTML = '<div class="empty-state"><span class="icon">📝</span>Your journal is empty. Start writing.</div>';
+    return;
+  }
+  list.innerHTML = journalEntries.map((e,i) => `
+    <div class="journal-entry">
+      <div class="entry-meta">${e.date} <span class="entry-mood" style="background:var(--teal-light);color:#085041;">${e.mood || ''}</span></div>
+      <div class="entry-text">${e.type==='mood' ? `<strong>Mood log:</strong> ${e.mood}${e.note ? ' — ' + e.note : ''}` : e.text}</div>
+    </div>
+  `).join('');
+}
+
+// ============ BLUEPRINT ============
+function saveBlueprint() {
+  document.getElementById('bp-saved').style.display = 'block';
+  setTimeout(() => document.getElementById('bp-saved').style.display = 'none', 3000);
+}
+
+function selectPath(p) {
+  document.getElementById('path-reclaim')?.classList.toggle('selected', p==='reclaim');
+  document.getElementById('path-rebuild')?.classList.toggle('selected', p==='rebuild');
+}
+
+function saveValued() {
+  const act = document.getElementById('valued-act')?.value.trim();
+  if(act) {
+    const bp = document.getElementById('bp-valued');
+    if(bp) bp.value = (bp.value ? bp.value + '\n' : '') + act;
+    document.getElementById('valued-saved').style.display = 'block';
+    setTimeout(() => document.getElementById('valued-saved').style.display = 'none', 2500);
+  }
+}
+
+// ============ HERO CARDS ============
+document.querySelectorAll('.hero-card').forEach(c => {
+  c.addEventListener('click', () => { showLesson(0); });
+});
+
+// Init
+renderLesson(0);
+</script>
+</body>
+</html>
